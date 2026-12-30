@@ -141,21 +141,21 @@ export function EasterEggLayer({
         className="fixed top-0 right-0 left-0 z-50 h-[2px] origin-left bg-gradient-to-r from-ink via-brass to-brass-light will-change-transform"
       />
 
-      {/* Secrets Ledger trigger: compact bottom-right pill on mobile/tablet, vertical left tab on xl+ */}
-      <div className="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 xl:top-1/2 xl:right-auto xl:bottom-auto xl:left-4 xl:-translate-y-1/2">
+      {/* Secrets Ledger trigger: desktop only (xl+), hidden on mobile/tablet */}
+      <div className="fixed top-1/2 left-4 z-30 hidden -translate-y-1/2 xl:block">
         <button
           type="button"
           onClick={() => setLetterOpen(true)}
           aria-label="Open Dealer's Secret Ledger of Easter Eggs"
           title="Secret Ledger"
-          className="group flex items-center gap-2 rounded-full border border-brass/45 bg-canvas/94 px-3.5 py-2 text-ink shadow-[0_10px_28px_-12px_rgba(20,20,19,0.32)] backdrop-blur-md transition-all hover:border-ink hover:bg-ink hover:text-surface xl:flex-col xl:gap-2.5 xl:px-2 xl:py-3"
+          className="group flex flex-col items-center gap-2.5 rounded-full border border-brass/45 bg-canvas/94 px-2 py-3 text-ink shadow-[0_10px_28px_-12px_rgba(20,20,19,0.32)] backdrop-blur-md transition-all hover:border-ink hover:bg-ink hover:text-surface"
         >
           <ScrollText
             className="h-3.5 w-3.5 text-brass transition-colors group-hover:text-cyan"
             aria-hidden="true"
           />
-          <span className="hidden h-4 w-px bg-brass/40 transition-colors group-hover:bg-cyan/50 xl:block" />
-          <span className="font-mono text-[9px] font-medium tracking-[0.2em] uppercase xl:[writing-mode:vertical-rl] xl:rotate-180 xl:text-[8.5px] xl:tracking-[0.24em]">
+          <span className="h-4 w-px bg-brass/40 transition-colors group-hover:bg-cyan/50" />
+          <span className="font-mono text-[8.5px] font-medium tracking-[0.24em] uppercase [writing-mode:vertical-rl] rotate-180">
             Secrets
           </span>
           <span className="h-1.5 w-1.5 rounded-full bg-brass transition-colors group-hover:bg-cyan" />
@@ -229,7 +229,7 @@ export function EasterEggLayer({
             exit={{ opacity: 0, y: 12, scale: 0.97 }}
             transition={{ duration: 0.24 }}
             role="status"
-            className="pointer-events-none fixed bottom-16 left-1/2 z-50 max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-full border border-brass-light/55 bg-ink px-4 py-2.5 text-center font-mono text-[10.5px] tracking-[0.05em] text-surface shadow-[0_18px_40px_-14px_rgba(20,20,19,0.58)] sm:px-5 sm:text-[11px] xl:bottom-5"
+            className="pointer-events-none fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-1/2 z-50 max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-full border border-brass-light/55 bg-ink px-4 py-2.5 text-center font-mono text-[10.5px] tracking-[0.05em] text-surface shadow-[0_18px_40px_-14px_rgba(20,20,19,0.58)] sm:px-5 sm:text-[11px]"
           >
             {toast}
           </motion.div>
