@@ -1,4 +1,4 @@
-[# JACK OF STACKS](https://jack-of-stacks.vercel.app/)
+# [JACK OF STACKS](https://jack-of-stacks.vercel.app/)
 
 **Built Beyond Boundaries.**
 
