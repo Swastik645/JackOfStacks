@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Matched directly to the JACK OF STACKS illustrated card */
+  --color-canvas: #faf9f5;
+  --color-surface: #f0eee8;
+  --color-surface-alt: #e6e3da;
+  --color-ink: #141413;
+  --color-ink-soft: #2a2b2c;
+  --color-slate: #4a4c4e;
+  --color-slate-dim: #6d6e6a;
+  --color-brass: #8e7a55;
+  --color-brass-light: #b39b6d;
+  --color-crimson: #6e5e40;
+  --color-cyan: #c4ae82;
+  --color-steel: #3b3e42;
+
+  --font-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #faf9f5;
+  --bg-elevated: #f0eee8;
+  --bg-subtle: #e6e3da;
+  --fg: #141413;
+  --fg-muted: #4a4c4e;
+  --fg-dim: #6d6e6a;
+  --line: rgba(20, 20, 19, 0.1);
+  --line-strong: rgba(20, 20, 19, 0.2);
+  --accent: #8e7a55;
+  --accent-deep: #141413;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #141413;
+  color: #f0eee8;
+}
+
+/* Archival engraved grid matching card border tone */
+.editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(142, 122, 85, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(142, 122, 85, 0.065) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Fine letterpress paper tooth matching card stock */
+.paper-grain {
+  background-image: radial-gradient(rgba(20, 20, 19, 0.06) 0.5px, transparent 0.5px);
+  background-size: 14px 14px;
+}
+
+/* 3D Playing Card utilities */
+.card-scene {
+  perspective: 1400px;
+  perspective-origin: 50% 48%;
+}
+
+.card-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Easter Egg: Wireframe Mode */
+.jos-wireframe * {
+  outline: 1px dashed rgba(142, 122, 85, 0.55) !important;
+  outline-offset: -1px !important;
+}
+
+/* Easter Egg: Engraved Negative plate invert matched to card theme */
+.jos-xray-card {
+  filter: invert(0.94) sepia(0.16) contrast(1.1);
+}
+
+/* Genuine 3-pulse photographic / darkroom engraved flash timing */
+@keyframes jos-xray-flash-seq {
+  0% {
+    filter: invert(0) sepia(0) contrast(1) brightness(1);
+  }
+  6% {
+    filter: invert(0.96) sepia(0.18) contrast(1.18) brightness(1.06);
+  }
+  16% {
+    filter: invert(0.06) sepia(0.02) contrast(1.02) brightness(1);
+  }
+  28% {
+    filter: invert(0.96) sepia(0.2) contrast(1.2) brightness(1.08);
+  }
+  44% {
+    filter: invert(0.04) sepia(0.01) contrast(1.01) brightness(1);
+  }
+  58% {
+    filter: invert(0.95) sepia(0.18) contrast(1.16) brightness(1.05);
+  }
+  100% {
+    filter: invert(0) sepia(0) contrast(1) brightness(1);
+  }
+}
+
+.jos-xray-flash {
+  animation: jos-xray-flash-seq 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jos-xray-flash {
+    animation: none;
+    filter: invert(0.94) sepia(0.16) contrast(1.1);
+  }
+}
+
+/* Easter Egg: Falling suit pips animation */
+@keyframes jos-suit-fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.92;
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(108vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.animate-jos-suit-fall {
+  animation: jos-suit-fall linear forwards;
+}
+
+/* Brushed-bronze metallic shimmer sweep on primary buttons */
+.btn-cool-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.btn-cool-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(196, 174, 130, 0.3),
+    transparent
+  );
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+.btn-cool-shimmer:hover::after {
+  transform: translateX(120%) skewX(-18deg);
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid #8e7a55;
+  outline-offset: 3px;
+}
+
+/* Marquee animation */
+@keyframes stack-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-stack-marquee {
+  animation: stack-marquee 30s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-stack-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-stack-marquee,
+  .animate-jos-suit-fall {
+    animation: none;
+  }
+}
+
+/* Hide scrollbars on every element across the entire site while keeping scrolling smooth */
+html,
+body,
+*,
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
