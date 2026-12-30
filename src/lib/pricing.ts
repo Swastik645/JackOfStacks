@@ -28,7 +28,7 @@ export const CHECKOUT_ADDONS: CheckoutAddon[] = [
     id: "care-bundle-3mo",
     label: "3-Month Care Plan Bundle",
     description: "Pre-paid post-launch updates, checks and content edits.",
-    priceCents: 1050000,
+    priceCents: 69900,
   },
 ];
 
